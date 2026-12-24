@@ -74,7 +74,8 @@ playwright.config.ts
 db/data.yaml           data-driven test cases, one row per case
 src/db/                models.ts (row schemas) and client.ts (loads and validates data.yaml)
 src/config/env.ts      reads and validates environment variables
-src/api/               AuthApi, RoomApi, BookingApi, MessageApi + request/response types
+src/api/               AuthApi, RoomApi, BookingApi, MessageApi + request/response types;
+                       AdminSession logs in again when the site ends the session
 src/pages/             one class per page or panel; the only place with locators
 src/data/              builders for unique rooms, guests, dates and messages
 src/fixtures/test.ts   extends Playwright's test; every spec imports from here
@@ -86,7 +87,7 @@ tests/network/         @ui, page.route tests
 docs/APP_NOTES.md      how the live app really behaves, with evidence
 docs/BUGS.md           title, steps, expected, actual
 ai/prompts/            the prompt for each part, in order
-ai/notes/              questions, ideas and session notes
+ai/notes/              questions, ideas, session notes, and the requirements with evidence
 scripts/explore/       the scripts behind docs/APP_NOTES.md, kept so the findings can be reproduced
 scripts/leftovers.mjs  finds, and with --delete removes, test data an interrupted run left on the site
 scripts/check-repo.sh  finds stray files and leftovers; run by the hook in .claude/settings.json

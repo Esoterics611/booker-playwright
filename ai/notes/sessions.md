@@ -31,14 +31,15 @@ One entry per working session, newest first.
 - Part 7: CI with two shards and a merged report, and the README. The first CI run failed one test on Firefox
   only: the site answered in zstd, which `route.fetch()` cannot unpack. It never happened in the sandbox, because
   answers arrive there as gzip. Reproduced with a local server, then fixed by asking for gzip.
-- The full suite passed 178 of 178 with `--workers=4 --repeat-each=3`.
+- Part 8: a fresh clone passed 60 of 60 with the assignment's exact command. The full suite passed 178 of 178 with
+  `--workers=4 --repeat-each=3`. A second such run went through a room reset and lost 2 tests. CI is green
+  without retries. `requirements.md` lists every requirement with its evidence. Nothing of ours is left on the site.
 
 **Decided**
 
 - The scripts that explore the live app are kept in `scripts/explore/`, so the findings can be reproduced.
 - Four more checks on top of the 13 in the Part 0 prompt: the guest booking page, the contact form texts,
   the admin report, and how a message is marked as read.
-
 - Playwright is pinned to 1.63.0, so every machine uses the same browser builds.
 - TypeScript stays on 6.0, because typescript-eslint does not support 7 yet. Node 20.19 is the minimum, because
   ESLint 10 needs it.
@@ -63,3 +64,5 @@ One entry per working session, newest first.
 - For the author, Part 6: repeat the "prove it can fail" check for the failed booking. Let the mock in
   `tests/network/booking.spec.ts` return a success, and watch the test fail.
 - For the author, Part 7: read the README line by line and fill in the time spent.
+- For the author, Part 8: open every file and explain it out loud. Simplify or remove anything that is unclear.
+- Merge the working branch into `main` without squashing, because `main` is what a reviewer opens.

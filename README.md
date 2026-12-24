@@ -79,8 +79,9 @@ flowchart LR
 
 ## Known flaky areas
 
-- **The site deletes all rooms every 10 minutes.** A test that is running at that moment loses its room and
-  fails. In CI, two retries cover this. Locally, run the test again.
+- **The site deletes all rooms every 10 minutes.** A test that is running at that moment can lose its room and
+  fail. In a run of 178 tests through such a reset, two failed. In CI, two retries cover this. Locally, run the
+  test again.
 - **The site is shared and public.** It can be slow, and other people's data is always present. The tests only look
   at records they created.
 - An interrupted run can leave data behind. This finds it, and removes it when `--delete` is added:

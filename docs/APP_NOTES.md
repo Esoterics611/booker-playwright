@@ -47,7 +47,7 @@ The scripts create their own data and delete it at the end.
 | 16 | Admin report | Booking on the calendar | True | Shown as "Firstname Lastname - Room: name", on the current month. A window 720 high shows one booking per day and "+6 more" for seven. A window 3000 high shows all seven |
 | 17 | Marking a message as read | Unknown | Opening it is enough | `PUT /ui-api/message/{id}/read`, then the API returns `"read":true`. Unread messages are bold, and stay bold until the page is loaded again. BUG-09 |
 | 18 | Reading without login | Refused | Bookings are refused, messages are not | `GET /api/booking?roomid=1`: 403. `GET /api/message/{id}`: 200 with name, email and phone. BUG-07 |
-| 19 | Data resets | "Periodically" | Every 10 minutes, in two steps | Sessions ended at 18:12 and 18:23, rooms went back to the first 3 at 18:14:25 and 18:24:23. An ended session gets 403 from most endpoints and 500 from `/api/report` |
+| 19 | Data resets | "Periodically" | Every 10 minutes, in two steps | Sessions ended at 18:23:21 and 18:33:20. Rooms went back to the first 3 at 18:14:25, 18:24:23 and 18:34:23, and new ids start from 4 again. An ended session gets 403 from most endpoints and 500 from `/api/report` |
 | 20 | Failed booking | The guest sees an error | Only if the answer has an `errors` list | The app itself answers a server error with 500 and `[]`. The page then crashes: "This page couldn't load". BUG-13 |
 | 21 | No rooms | The page still works, maybe with a message | It works, without a message | "Our Rooms" and its introduction, then nothing. BUG-14 |
 
