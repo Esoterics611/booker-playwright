@@ -15,6 +15,9 @@ One entry per working session, newest first.
 - Part 1: Playwright config with four projects, environment loading, strict TypeScript, ESLint and one smoke
   test, passing on all three browser projects. Checked that lint, a missing variable and a failing test each
   report clearly.
+- Part 2: typed API clients, unique test data, the `bookingCases` table and 8 API tests. 24 of 24 passed with
+  `--workers=4 --repeat-each=3`. The run before it failed 4 tests at the same moment, because the site ended
+  the login sessions. `scripts/explore/reset.mjs` measures how often that happens.
 
 **Decided**
 
@@ -26,6 +29,8 @@ One entry per working session, newest first.
 - TypeScript stays on 6.0, because typescript-eslint does not support 7 yet. Node 20.19 is the minimum, because
   ESLint 10 needs it.
 - Lint fails on warnings too. The rule against `waitForTimeout` is only a warning by default.
+- Fixtures were planned for Part 3 but start in Part 2, because cleanup has to run even when a test fails.
+- Test data starts with `pwt-`. `scripts/leftovers.mjs` finds it, and deletes it when an interrupted run left some.
 
 **Not done yet**
 
@@ -33,3 +38,5 @@ One entry per working session, newest first.
   the tables in `docs/APP_NOTES.md`.
 - For the author, Part 1: break the smoke test on purpose, open the trace, find the failure in it, and undo
   the change.
+- For the author, Part 2: add one more invalid booking, such as a first name that is too short. The schema
+  can't express it yet, so extend the schema too.

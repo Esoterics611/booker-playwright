@@ -88,6 +88,7 @@ docs/BUGS.md           title, steps, expected, actual
 ai/prompts/            the prompt for each part, in order
 ai/notes/              questions, ideas and session notes
 scripts/explore/       the scripts behind docs/APP_NOTES.md, kept so the findings can be reproduced
+scripts/leftovers.mjs  finds, and with --delete removes, test data an interrupted run left on the site
 scripts/check-repo.sh  finds stray files and leftovers; run by the hook in .claude/settings.json
 ```
 
