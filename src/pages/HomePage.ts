@@ -3,11 +3,13 @@ import type { Room } from '../api/types';
 
 export class HomePage {
   readonly heading: Locator;
+  readonly roomsHeading: Locator;
   /** One per room card. */
   readonly bookingLinks: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { level: 1 });
+    this.roomsHeading = page.getByRole('heading', { name: 'Our Rooms' });
     // Exact, because the banner has its own "Book Now" link.
     this.bookingLinks = page.getByRole('link', { name: 'Book now', exact: true });
   }

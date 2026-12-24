@@ -3,10 +3,12 @@ import type { NewBooking, Stay } from '../api/types';
 
 export class ReservationPage {
   readonly confirmation: Locator;
+  readonly errors: Locator;
   private readonly reserveButton: Locator;
 
   constructor(private readonly page: Page) {
     this.confirmation = page.getByRole('heading', { name: 'Booking Confirmed' });
+    this.errors = page.getByRole('alert').getByRole('listitem');
     this.reserveButton = page.getByRole('button', { name: 'Reserve Now' });
   }
 
