@@ -11,7 +11,7 @@ Read CLAUDE.md. Don't write any tests yet.
 Check that this sandbox can reach https://automationintesting.online and that
 `npx playwright install chromium firefox` works. If either is blocked, stop and tell me.
 
-Then learn how the LIVE app behaves, using a throwaway script outside the repo. Create your own
+Then learn how the LIVE app behaves, using scripts kept in scripts/explore. Create your own
 uniquely named room, booking and message, and delete them at the end. Touch nothing else.
 
 The items below come from reading the app's public source code

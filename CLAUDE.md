@@ -40,6 +40,23 @@ Keep explanations in the chat, in short sections. Code comments only say why, wh
 - One commit or more per part, with messages that say what changed and why. Never squash.
 - Bonuses come last, and only when everything else is green.
 
+## Session notes
+
+Every session keeps `ai/notes/` up to date, in the same commits as the work:
+
+- `questions.md`: each conflict in the assignment, or between it and the app, as soon as it is found.
+  Say how it was settled, or where it will be.
+- `ideas.md`: ideas worth keeping that nobody has agreed to build.
+- `sessions.md`: one entry per session, newest first: done, decided, not done yet.
+
+## Clean delivery
+
+This repo is public and is the deliverable. Everything in it must be fit for a reviewer to read.
+
+- `scripts/check-repo.sh` runs after every tool that can change files. Fix what it reports straight away.
+- It only finds what a pattern can find. Before each commit, read the whole diff as the reviewer would.
+- Keep scripts and prompts in the repo. Keep private messages and personal details out of it.
+
 ## Stack
 
 Node 20+, `@playwright/test`, TypeScript strict, ESLint, dotenv.
@@ -69,6 +86,9 @@ tests/network/         @ui, page.route tests
 docs/APP_NOTES.md      how the live app really behaves, with evidence
 docs/BUGS.md           title, steps, expected, actual
 ai/prompts/            the prompt for each part, in order
+ai/notes/              questions, ideas and session notes
+scripts/explore/       the scripts behind docs/APP_NOTES.md, kept so the findings can be reproduced
+scripts/check-repo.sh  finds stray files and leftovers; run by the hook in .claude/settings.json
 ```
 
 - API clients return status and typed body, so negative tests can assert on both.
