@@ -7,6 +7,9 @@ import type { NewMessage, NewRoom, Room } from '../api/types';
 import { authFile } from '../config/auth';
 import { newMessage } from '../data/messages';
 import { newRoom } from '../data/rooms';
+import { MessagesPage } from '../pages/admin/MessagesPage';
+import { ReportPage } from '../pages/admin/ReportPage';
+import { RoomsPage } from '../pages/admin/RoomsPage';
 import { ContactForm } from '../pages/ContactForm';
 import { HomePage } from '../pages/HomePage';
 import { ReservationPage } from '../pages/ReservationPage';
@@ -30,6 +33,9 @@ interface Fixtures {
   homePage: HomePage;
   reservationPage: ReservationPage;
   contactForm: ContactForm;
+  roomsPage: RoomsPage;
+  reportPage: ReportPage;
+  messagesPage: MessagesPage;
 }
 
 export const test = base.extend<Fixtures>({
@@ -63,6 +69,9 @@ export const test = base.extend<Fixtures>({
   homePage: async ({ page }, use) => use(new HomePage(page)),
   reservationPage: async ({ page }, use) => use(new ReservationPage(page)),
   contactForm: async ({ page }, use) => use(new ContactForm(page)),
+  roomsPage: async ({ page }, use) => use(new RoomsPage(page)),
+  reportPage: async ({ page }, use) => use(new ReportPage(page)),
+  messagesPage: async ({ page }, use) => use(new MessagesPage(page)),
 });
 
 export { expect };

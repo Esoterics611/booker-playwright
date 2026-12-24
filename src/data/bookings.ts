@@ -8,6 +8,12 @@ export function futureStay({ daysAhead = 30, nights = 2 } = {}): Stay {
   return { checkin: isoDate(daysAhead), checkout: isoDate(daysAhead + nights) };
 }
 
+/** Two nights from a Tuesday next month, so the admin calendar draws the stay as one bar in one week. */
+export function midweekStay(): Stay {
+  const daysToTuesday = (2 - new Date().getUTCDay() + 7) % 7;
+  return futureStay({ daysAhead: 28 + daysToTuesday });
+}
+
 export function newBooking(roomid: number, bookingdates = futureStay()): NewBooking {
   const lastname = unique();
   return {
