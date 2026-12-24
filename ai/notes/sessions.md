@@ -18,6 +18,11 @@ One entry per working session, newest first.
 - Part 2: typed API clients, unique test data, the `bookingCases` table and 8 API tests. 24 of 24 passed with
   `--workers=4 --repeat-each=3`. The run before it failed 4 tests at the same moment, because the site ended
   the login sessions. `scripts/explore/reset.mjs` measures how often that happens.
+- Part 3: a setup project logs in once and the other projects reuse its session. A test that throws halfway
+  still has its room and booking deleted.
+- Part 4: guest tests for the home page, a booking and the contact form. 91 of 91 passed on three browsers with
+  `--workers=4 --repeat-each=3`.
+- Part 5: admin tests for creating a room, the report and the inbox.
 
 **Decided**
 
@@ -31,6 +36,8 @@ One entry per working session, newest first.
 - Lint fails on warnings too. The rule against `waitForTimeout` is only a warning by default.
 - Fixtures were planned for Part 3 but start in Part 2, because cleanup has to run even when a test fails.
 - Test data starts with `pwt-`. `scripts/leftovers.mjs` finds it, and deletes it when an interrupted run left some.
+- The report test opens the calendar in a tall window. A normal one shows a single booking per day and hides
+  the rest behind a "+N more" link, so two parallel tests could hide each other.
 
 **Not done yet**
 
@@ -40,3 +47,7 @@ One entry per working session, newest first.
   the change.
 - For the author, Part 2: add one more invalid booking, such as a first name that is too short. The schema
   can't express it yet, so extend the schema too.
+- For the author, Part 3: make a test throw halfway through, and check that its room is still deleted.
+- For the author, Part 4: add one `contactCases` row without help. The spec file should not change.
+- For the author, Part 5: explain out loud why the report test makes its own booking, although the assignment
+  says "the booking made in 4(b)".

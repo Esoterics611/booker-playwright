@@ -1,6 +1,6 @@
 # How the live app behaves
 
-Checked on 2026-12-24 against restful-booker-platform v2.2 on the live site. The expectations come from the
+Checked on 24 December 2026 against restful-booker-platform v2.2 on the live site. The expectations come from the
 assignment and the app's public source code. To check again:
 
 ```bash
@@ -11,7 +11,11 @@ node --env-file=.env.example scripts/explore/api.mjs
 node --env-file=.env.example scripts/explore/pages.mjs
 ```
 
-Both scripts create their own data and delete it at the end.
+```bash
+node --env-file=.env.example scripts/explore/admin.mjs
+```
+
+The scripts create their own data and delete it at the end.
 
 ## Findings
 
@@ -32,8 +36,8 @@ Both scripts create their own data and delete it at the end.
 | 13 | Empty contact form | Fixed list of errors | 400 with 8 errors, in changing order | 10 submissions gave 8 different orders. Compare them without order |
 | 14 | Guest booking | Dates in the URL work | True | `/reservation/{id}?checkin=...&checkout=...`, then "Booking Confirmed" and "2028-07-03 - 2028-07-05" |
 | 15 | Contact form, one invalid field | One error each | One or two | See the table below |
-| 16 | Admin report | Booking on the calendar | True | Shown as "Firstname Lastname - Room: name". The calendar opens on the current month |
-| 17 | Marking a message as read | Unknown | Opening it is enough | `PUT /ui-api/message/{id}/read`, then the API returns `"read":true` |
+| 16 | Admin report | Booking on the calendar | True | Shown as "Firstname Lastname - Room: name", on the current month. A window 720 high shows one booking per day and "+6 more" for seven. A window 3000 high shows all seven |
+| 17 | Marking a message as read | Unknown | Opening it is enough | `PUT /ui-api/message/{id}/read`, then the API returns `"read":true`. Unread messages are bold, and stay bold until the page is loaded again. BUG-09 |
 | 18 | Reading without login | Refused | Bookings are refused, messages are not | `GET /api/booking?roomid=1`: 403. `GET /api/message/{id}`: 200 with name, email and phone. BUG-07 |
 
 ## Calls the pages make

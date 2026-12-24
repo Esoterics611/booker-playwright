@@ -26,6 +26,9 @@ export default defineConfig(
   },
   {
     files: ['scripts/**/*.mjs'],
-    languageOptions: { globals: { console: 'readonly', process: 'readonly', URL: 'readonly' } },
+    languageOptions: {
+      // getComputedStyle runs in the page, inside evaluate().
+      globals: { console: 'readonly', process: 'readonly', URL: 'readonly', getComputedStyle: 'readonly' },
+    },
   },
 );

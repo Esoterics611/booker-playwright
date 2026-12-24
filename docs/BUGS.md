@@ -45,3 +45,33 @@ the scripts in `scripts/explore/`. Tests refer to them by ID.
 - **Steps:** Without logging in, `GET /api/message`, then `GET /api/message/{id}` with an id from the list.
 - **Expected:** 401 or 403, as with `GET /api/booking`.
 - **Actual:** 200 with the sender's name, email address, phone number and message.
+
+## BUG-08: The fields for a new room have no labels
+
+- **Steps:** Open `/admin/rooms` with a screen reader and move through the form that adds a room.
+- **Expected:** Each field is announced by name.
+- **Actual:** The room name, type, accessible and price fields have no label. Only the checkboxes do.
+
+## BUG-09: An opened message still looks unread
+
+- **Steps:** Open an unread message in the admin inbox and close it.
+- **Expected:** The message is no longer bold.
+- **Actual:** It stays bold until the page is loaded again, although the API already returns it as read.
+
+## BUG-10: Every room photo is described as "Single Room"
+
+- **Steps:** On the home page, read the alternative text of the photos of the Double and the Suite.
+- **Expected:** Each text matches its room.
+- **Actual:** All of them say "Single Room".
+
+## BUG-11: Contact form errors are not announced
+
+- **Steps:** Submit the empty contact form with a screen reader running.
+- **Expected:** The errors are announced, as on the booking form, where they have `role="alert"`.
+- **Actual:** The errors have no role, so nothing is announced.
+
+## BUG-12: Booking form errors do not say which field they are about
+
+- **Steps:** Open a reservation page, click "Reserve Now", leave the form empty and click it again.
+- **Expected:** Each error names its field, as on the contact form.
+- **Actual:** The list includes "must not be empty" twice and "size must be between 3 and 18", with no field name.
