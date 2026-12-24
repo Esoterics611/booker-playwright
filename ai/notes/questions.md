@@ -14,10 +14,12 @@ Each one stays here with its answer, so the reasoning can be checked later.
 | 5 | Invalid bookings return "4xx with an error" | Missing names return 400 with an error list. Bad dates return 409 with an empty body | Assert what really happens and report the gap as BUG-03 |
 | 6 | A room created through the API appears on the home page | The page shows only the first 3 rooms, and the site already has 3 | Two tests: one on the real page, expected to fail with BUG-01, and one that shows our real room's card |
 | 7 | Mock the rooms API with `page.route` | It would not work if the server made the request | It works: the browser itself calls `/ui-api/room` |
+| 8 | Log in once and reuse the session | The site ends every session about every 10 minutes, also during a run | Log in once as asked. A request that gets 403 logs in again and is repeated, so cleanup works too |
+| 9 | A 500 on booking shows "an error, not a silent failure" | The page shows errors it knows, but crashes on the 500 that the app itself sends | Two tests: one for a proper error list, and one expected to fail with BUG-13 |
 
 ## Open
 
 | # | The assignment says | Why it may not hold | Settled in |
 |---|---|---|---|
-| 8 | Log in once and reuse the session | The site resets its data periodically, which may end the session during a run | Part 3 |
-| 9 | `npx playwright install` is enough | On a bare Linux machine, browsers also need system libraries (`--with-deps`) | Part 7 |
+| 10 | `npx playwright install` is enough | On a bare Linux machine, browsers also need system libraries (`--with-deps`) | Part 7 |
+| 11 | The suite passes with `--workers=4 --repeat-each=3` | The site deletes all rooms every 10 minutes. A test that is running at that moment loses its room, and nothing in the suite can prevent that | Part 8 |

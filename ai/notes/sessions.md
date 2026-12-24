@@ -22,7 +22,12 @@ One entry per working session, newest first.
   still has its room and booking deleted.
 - Part 4: guest tests for the home page, a booking and the contact form. 91 of 91 passed on three browsers with
   `--workers=4 --repeat-each=3`.
-- Part 5: admin tests for creating a room, the report and the inbox.
+- Part 5: admin tests for creating a room, the report and the inbox. 28 of 28 passed on three browsers, repeated
+  three times.
+- Part 3, continued: measured that the site ends all sessions about every 10 minutes. API calls now log in
+  again on a 403. Checked by running with a dead token in the saved login.
+- Part 6: an empty room list, a failed booking and a real booking checked through its response. Each test was
+  shown to fail when its mock is removed or changed.
 
 **Decided**
 
@@ -51,3 +56,5 @@ One entry per working session, newest first.
 - For the author, Part 4: add one `contactCases` row without help. The spec file should not change.
 - For the author, Part 5: explain out loud why the report test makes its own booking, although the assignment
   says "the booking made in 4(b)".
+- For the author, Part 6: repeat the "prove it can fail" check for the failed booking. Let the mock in
+  `tests/network/booking.spec.ts` return a success, and watch the test fail.

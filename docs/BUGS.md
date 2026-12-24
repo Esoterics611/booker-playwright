@@ -75,3 +75,17 @@ the scripts in `scripts/explore/`. Tests refer to them by ID.
 - **Steps:** Open a reservation page, click "Reserve Now", leave the form empty and click it again.
 - **Expected:** Each error names its field, as on the contact form.
 - **Actual:** The list includes "must not be empty" twice and "size must be between 3 and 18", with no field name.
+
+## BUG-13: The booking page crashes when the server fails
+
+- **Steps:** Make `POST /ui-api/booking` answer with status 500 and the body `[]`, which is what the app sends
+  on a server error. It does so for broken JSON, for example. Book a room.
+- **Expected:** An error message. The form and what the guest typed are kept, so they can try again.
+- **Actual:** The whole page is replaced by "This page couldn't load". The guest does not learn whether the
+  room was booked. The console shows "Cannot read properties of undefined (reading 'length')".
+
+## BUG-14: The home page says nothing when there are no rooms
+
+- **Steps:** Open the home page while the site has no rooms.
+- **Expected:** A message, such as "No rooms available".
+- **Actual:** The heading "Our Rooms" and its introduction, followed by nothing.
