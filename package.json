@@ -1,0 +1,12 @@
+{
+  "name": "booker-playwright",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright suite for the UI and REST API of Restful Booker Platform",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}
