@@ -47,6 +47,7 @@ One entry per working session, newest first.
 - Lint fails on warnings too. The rule against `waitForTimeout` is only a warning by default.
 - Fixtures were planned for Part 3 but start in Part 2, because cleanup has to run even when a test fails.
 - Test data starts with `pwt-`. `scripts/leftovers.mjs` finds it, and deletes it when an interrupted run left some.
+- CI has one queue per branch. With a single queue, a push to another branch cancelled a waiting run on `main`.
 - The report test opens the calendar in a tall window. A normal one shows a single booking per day and hides
   the rest behind a "+N more" link, so two parallel tests could hide each other.
 

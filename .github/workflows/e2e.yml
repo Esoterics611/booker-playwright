@@ -4,9 +4,10 @@ on:
   push:
   workflow_dispatch:
 
-# The site under test is shared with other people, so our runs take turns.
+# The site under test is shared with other people, so runs of the same branch take turns.
+# One queue for all branches would let a push to one cancel a waiting run of another.
 concurrency:
-  group: e2e
+  group: e2e-${{ github.ref }}
 
 permissions:
   contents: read
