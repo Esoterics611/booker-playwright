@@ -32,7 +32,9 @@ export class HomePage {
    */
   async showOnly(roomid: number): Promise<void> {
     await this.page.route('**/ui-api/room', async (route) => {
-      const response = await route.fetch();
+      // Firefox also accepts zstd, which Playwright cannot unpack, so ask for gzip.
+      const headers = { ...route.request().headers(), 'accept-encoding': 'gzip' };
+      const response = await route.fetch({ headers });
       const { rooms } = (await response.json()) as { rooms: Room[] };
       await route.fulfill({ response, json: { rooms: rooms.filter((room) => room.roomid === roomid) } });
     });
