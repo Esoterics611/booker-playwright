@@ -28,6 +28,10 @@ One entry per working session, newest first.
   again on a 403. Checked by running with a dead token in the saved login.
 - Part 6: an empty room list, a failed booking and a real booking checked through its response. Each test was
   shown to fail when its mock is removed or changed.
+- Part 7: CI with two shards and a merged report, and the README. The first CI run failed one test on Firefox
+  only: the site answered in zstd, which `route.fetch()` cannot unpack. It never happened in the sandbox, because
+  answers arrive there as gzip. Reproduced with a local server, then fixed by asking for gzip.
+- The full suite passed 178 of 178 with `--workers=4 --repeat-each=3`.
 
 **Decided**
 
@@ -58,3 +62,4 @@ One entry per working session, newest first.
   says "the booking made in 4(b)".
 - For the author, Part 6: repeat the "prove it can fail" check for the failed booking. Let the mock in
   `tests/network/booking.spec.ts` return a success, and watch the test fail.
+- For the author, Part 7: read the README line by line and fill in the time spent.
