@@ -38,6 +38,7 @@ Keep explanations in the chat, in short sections. Code comments only say why, wh
 - Prefer the smallest code that does the job. No base classes, helpers or options without a second user.
 - If the app contradicts the assignment, stop and say so. Do not bend a test until it goes green.
 - One commit or more per part, with messages that say what changed and why. Never squash.
+- Commit under the repository owner's GitHub identity. A message ends with its body, without trailers.
 - Bonuses come last, and only when everything else is green.
 
 ## Session notes
