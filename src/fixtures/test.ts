@@ -1,11 +1,10 @@
 import { test as base, expect } from '@playwright/test';
-import { AuthApi } from '../api/AuthApi';
 import { BookingApi } from '../api/BookingApi';
 import { MessageApi } from '../api/MessageApi';
 import { bodyOf } from '../api/result';
 import { RoomApi } from '../api/RoomApi';
 import type { NewRoom, Room } from '../api/types';
-import { env } from '../config/env';
+import { authFile } from '../config/auth';
 import { newRoom } from '../data/rooms';
 import { deleteRoomNamed } from './cleanup';
 
@@ -26,8 +25,7 @@ interface Fixtures {
 
 export const test = base.extend<Fixtures>({
   adminApi: async ({ playwright, baseURL }, use) => {
-    const context = await playwright.request.newContext({ baseURL });
-    bodyOf(await new AuthApi(context).login({ username: env.adminUsername, password: env.adminPassword }));
+    const context = await playwright.request.newContext({ baseURL, storageState: authFile });
     await use({
       rooms: new RoomApi(context),
       bookings: new BookingApi(context),

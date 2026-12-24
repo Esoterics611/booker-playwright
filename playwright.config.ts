@@ -22,9 +22,11 @@ export default defineConfig({
     timezoneId: 'UTC',
   },
   projects: [
-    { name: 'api', testMatch: /tests\/api\/.*\.spec\.ts/ },
-    { name: 'chromium', testMatch: browserTests, use: devices['Desktop Chrome'] },
-    { name: 'firefox', testMatch: browserTests, use: devices['Desktop Firefox'] },
-    { name: 'mobile-chrome', testMatch: browserTests, use: devices['Pixel 7'] },
+    // Logs in once and saves the session. The other projects start when it has passed.
+    { name: 'setup', testMatch: /tests\/setup\/.*\.setup\.ts/ },
+    { name: 'api', testMatch: /tests\/api\/.*\.spec\.ts/, dependencies: ['setup'] },
+    { name: 'chromium', testMatch: browserTests, dependencies: ['setup'], use: devices['Desktop Chrome'] },
+    { name: 'firefox', testMatch: browserTests, dependencies: ['setup'], use: devices['Desktop Firefox'] },
+    { name: 'mobile-chrome', testMatch: browserTests, dependencies: ['setup'], use: devices['Pixel 7'] },
   ],
 });
