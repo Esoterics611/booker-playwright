@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../../../src/fixtures/test';
 import { HomePage } from '../../../src/pages/HomePage';
 
 test('home page shows its main heading', { tag: ['@smoke', '@ui'] }, async ({ page }) => {

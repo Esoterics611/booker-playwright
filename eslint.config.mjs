@@ -11,6 +11,10 @@ export default defineConfig(
     // The type-aware rules catch a forgotten await, the most common cause of a flaky test.
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: { parserOptions: { projectService: true } },
+    rules: {
+      // Allows `const { email, ...rest } = guest` to drop a field.
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
+    },
   },
   {
     files: ['tests/**/*.ts'],

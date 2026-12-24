@@ -1,0 +1,25 @@
+# Test cases for the data-driven tests. A new case is a new row, not new test code.
+# src/db/models.ts describes the fields and rejects anything it does not know.
+# Statuses and texts come from docs/APP_NOTES.md.
+
+# Each row makes one change to a valid booking: remove a field, or change the number of nights.
+# An empty errors list means that the app sends no body at all (BUG-03).
+bookingCases:
+  booking-firstname-missing:
+    name: no first name
+    remove: firstname
+    status: 400
+    errors: ["Firstname should not be blank"]
+    tags: ["@smoke", "@regression"]
+  booking-lastname-missing:
+    name: no last name
+    remove: lastname
+    status: 400
+    errors: ["Lastname should not be blank"]
+    tags: ["@regression"]
+  booking-checkout-before-checkin:
+    name: checkout before checkin
+    nights: -1
+    status: 409
+    errors: []
+    tags: ["@regression"]
