@@ -12,7 +12,8 @@ export default defineConfig({
   forbidOnly: isCI,
   // Off locally, so a flaky test is noticed while it is being written.
   retries: isCI ? 2 : 0,
-  reporter: [['list'], ['html', { open: 'never' }]],
+  // Each CI shard writes a blob, and the workflow merges the blobs into one HTML report.
+  reporter: isCI ? [['list'], ['blob']] : [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: env.baseUrl,
     trace: 'retain-on-failure',
