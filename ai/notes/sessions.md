@@ -34,6 +34,7 @@ One entry per working session, newest first.
 - Part 8: a fresh clone passed 60 of 60 with the assignment's exact command. The full suite passed 178 of 178 with
   `--workers=4 --repeat-each=3`. A second such run went through a room reset and lost 2 tests. CI is green
   without retries. `requirements.md` lists every requirement with its evidence. Nothing of ours is left on the site.
+- Merged everything into `main` without squashing.
 
 **Decided**
 
@@ -65,4 +66,3 @@ One entry per working session, newest first.
   `tests/network/booking.spec.ts` return a success, and watch the test fail.
 - For the author, Part 7: read the README line by line and fill in the time spent.
 - For the author, Part 8: open every file and explain it out loud. Simplify or remove anything that is unclear.
-- Merge the working branch into `main` without squashing, because `main` is what a reviewer opens.
