@@ -1,4 +1,5 @@
-import { test as base, expect } from '@playwright/test';
+import { test as base, expect, type Page } from '@playwright/test';
+import { AdminSession } from '../api/AdminSession';
 import { BookingApi } from '../api/BookingApi';
 import { MessageApi } from '../api/MessageApi';
 import { bodyOf } from '../api/result';
@@ -33,6 +34,8 @@ interface Fixtures {
   homePage: HomePage;
   reservationPage: ReservationPage;
   contactForm: ContactForm;
+  /** The page, logged in as admin. Admin specs start it from the saved login with test.use(). */
+  adminPage: Page;
   roomsPage: RoomsPage;
   reportPage: ReportPage;
   messagesPage: MessagesPage;
@@ -41,10 +44,11 @@ interface Fixtures {
 export const test = base.extend<Fixtures>({
   adminApi: async ({ playwright, baseURL }, use) => {
     const context = await playwright.request.newContext({ baseURL, storageState: authFile });
+    const session = new AdminSession(context);
     await use({
-      rooms: new RoomApi(context),
-      bookings: new BookingApi(context),
-      messages: new MessageApi(context),
+      rooms: new RoomApi(session),
+      bookings: new BookingApi(session),
+      messages: new MessageApi(session),
     });
     await context.dispose();
   },
@@ -69,9 +73,15 @@ export const test = base.extend<Fixtures>({
   homePage: async ({ page }, use) => use(new HomePage(page)),
   reservationPage: async ({ page }, use) => use(new ReservationPage(page)),
   contactForm: async ({ page }, use) => use(new ContactForm(page)),
-  roomsPage: async ({ page }, use) => use(new RoomsPage(page)),
-  reportPage: async ({ page }, use) => use(new ReportPage(page)),
-  messagesPage: async ({ page }, use) => use(new MessagesPage(page)),
+
+  adminPage: async ({ page }, use) => {
+    // The page and its context.request share cookies, so a new login counts for the page too.
+    await new AdminSession(page.context().request).renew();
+    await use(page);
+  },
+  roomsPage: async ({ adminPage }, use) => use(new RoomsPage(adminPage)),
+  reportPage: async ({ adminPage }, use) => use(new ReportPage(adminPage)),
+  messagesPage: async ({ adminPage }, use) => use(new MessagesPage(adminPage)),
 });
 
 export { expect };

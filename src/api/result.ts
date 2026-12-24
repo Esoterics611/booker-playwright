@@ -1,4 +1,11 @@
-import type { APIResponse } from '@playwright/test';
+import type { APIRequestContext, APIResponse } from '@playwright/test';
+
+export type RequestOptions = Parameters<APIRequestContext['fetch']>[1];
+
+/** What an API client needs to send requests: Playwright's request context, or an AdminSession. */
+export interface Requester {
+  fetch(path: string, options?: RequestOptions): Promise<APIResponse>;
+}
 
 interface ErrorBody {
   error: string;
