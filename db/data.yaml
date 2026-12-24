@@ -23,3 +23,37 @@ bookingCases:
     status: 409
     errors: []
     tags: ["@regression"]
+
+# Each row puts one invalid value into a valid contact message.
+# Quote every value: YAML would read an unquoted phone number as a number.
+contactCases:
+  contact-name-blank:
+    name: a blank name
+    field: name
+    value: ""
+    errors: ["Name may not be blank"]
+    tags: ["@smoke", "@regression"]
+  contact-email-malformed:
+    name: a malformed email
+    field: email
+    value: "not-an-email"
+    errors: ["must be a well-formed email address"]
+    tags: ["@regression"]
+  contact-phone-blank:
+    name: a blank phone number
+    field: phone
+    value: ""
+    errors: ["Phone may not be blank", "Phone must be between 11 and 21 characters."]
+    tags: ["@regression"]
+  contact-subject-too-short:
+    name: a subject that is too short
+    field: subject
+    value: "Hey"
+    errors: ["Subject must be between 5 and 100 characters."]
+    tags: ["@regression"]
+  contact-message-too-short:
+    name: a message that is too short
+    field: description
+    value: "Too short"
+    errors: ["Message must be between 20 and 2000 characters."]
+    tags: ["@regression"]

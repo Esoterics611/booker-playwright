@@ -16,8 +16,17 @@ const bookingCase = z
     error: 'Set exactly one of: remove, nights',
   });
 
+const contactCase = z.strictObject({
+  name: z.string(),
+  field: z.enum(['name', 'email', 'phone', 'subject', 'description']),
+  value: z.string(),
+  errors: z.array(z.string()).min(1),
+  tags,
+});
+
 export const dataFile = z.strictObject({
   bookingCases: z.record(id, bookingCase),
+  contactCases: z.record(id, contactCase),
 });
 
 export type BookingCase = z.infer<typeof bookingCase>;

@@ -1,4 +1,5 @@
 import { type ApiResult, bodyOf } from '../api/result';
+import type { NewMessage } from '../api/types';
 import type { AdminApi } from './test';
 
 /** The shared site can reset at any time, so data that is already gone is fine. Anything else is not. */
@@ -29,4 +30,13 @@ export async function deleteRoomNamed({ rooms, bookings, messages }: AdminApi, r
   }
 
   assertGone(`room ${room.roomid}`, await rooms.delete(room.roomid));
+}
+
+/** Deletes this message, if it was sent. */
+export async function deleteMessage({ messages }: AdminApi, sent: NewMessage): Promise<void> {
+  const inbox = bodyOf(await messages.list()).messages;
+  // Either one is enough: a test may have left the other blank.
+  for (const { id } of inbox.filter(({ name, subject }) => name === sent.name || subject === sent.subject)) {
+    assertGone(`message ${id}`, await messages.delete(id));
+  }
 }

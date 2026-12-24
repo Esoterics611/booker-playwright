@@ -43,6 +43,16 @@ export interface CreatedBooking {
   booking: Booking;
 }
 
+export interface NewMessage {
+  name: string;
+  email: string;
+  phone: string;
+  subject: string;
+  /** The text of the message. The form calls it "Message". */
+  description: string;
+}
+
+/** A message as the inbox lists it. */
 export interface MessageSummary {
   id: number;
   name: string;
