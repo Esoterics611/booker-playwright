@@ -4,9 +4,25 @@
   "private": true,
   "description": "Playwright suite for the UI and REST API of Restful Booker Platform",
   "engines": {
-    "node": ">=20.6"
+    "node": ">=20.19"
   },
   "devDependencies": {
-    "@playwright/test": "1.63.0"
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^20.19.43",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.17.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --grep @ui",
+    "lint": "eslint . --max-warnings 0",
+    "typecheck": "tsc --noEmit",
+    "report": "playwright show-report"
   }
 }
