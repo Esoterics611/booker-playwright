@@ -16,10 +16,10 @@ Each one stays here with its answer, so the reasoning can be checked later.
 | 7 | Mock the rooms API with `page.route` | It would not work if the server made the request | It works: the browser itself calls `/ui-api/room` |
 | 8 | Log in once and reuse the session | The site ends every session about every 10 minutes, also during a run | Log in once as asked. A request that gets 403 logs in again and is repeated, so cleanup works too |
 | 9 | A 500 on booking shows "an error, not a silent failure" | The page shows errors it knows, but crashes on the 500 that the app itself sends | Two tests: one for a proper error list, and one expected to fail with BUG-13 |
+| 10 | `npx playwright install` is enough | On a bare Linux machine, browsers also need system libraries | CI installs them with `--with-deps`, and the README says so |
 
 ## Open
 
 | # | The assignment says | Why it may not hold | Settled in |
 |---|---|---|---|
-| 10 | `npx playwright install` is enough | On a bare Linux machine, browsers also need system libraries (`--with-deps`) | Part 7 |
 | 11 | The suite passes with `--workers=4 --repeat-each=3` | The site deletes all rooms every 10 minutes. A test that is running at that moment loses its room, and nothing in the suite can prevent that | Part 8 |
