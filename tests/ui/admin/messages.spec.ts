@@ -14,6 +14,7 @@ test('opening a message marks it as read', { tag: ['@ui', '@regression'] }, asyn
   messagesPage,
 }) => {
   bodyOf(await adminApi.messages.create(messageDetails));
+  await messagesPage.showOnly(messageDetails.subject);
   const row = messagesPage.withSubject(messageDetails.subject);
 
   await test.step('find the unread message in the inbox', async () => {

@@ -92,7 +92,7 @@ node --env-file=.env.example scripts/leftovers.mjs
 
 ## Bugs found in the app
 
-14 bugs are described in [`docs/BUGS.md`](docs/BUGS.md), with steps, expected and actual results. The most important:
+15 bugs are described in [`docs/BUGS.md`](docs/BUGS.md), with steps, expected and actual results. The most important:
 
 | Bug | Summary |
 |---|---|

@@ -89,3 +89,9 @@ the scripts in `scripts/explore/`. Tests refer to them by ID.
 - **Steps:** Open the home page while the site has no rooms.
 - **Expected:** A message, such as "No rooms available".
 - **Actual:** The heading "Our Rooms" and its introduction, followed by nothing.
+
+## BUG-15: One long word makes the admin inbox wider than a phone screen
+
+- **Steps:** Send a message with a subject of 100 letters and no spaces. Open `/admin/message` on a phone.
+- **Expected:** The subject wraps or is cut off, and the page fits the screen.
+- **Actual:** On a screen 412 pixels wide, the page becomes 941 pixels wide.

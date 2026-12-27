@@ -2,6 +2,28 @@
 
 One entry per working session, newest first.
 
+## 2026-12-25
+
+**Done**
+
+- Repeated the stress run. The inbox test failed 3 of 3 times on `mobile-chrome`. Another visitor's message, with a
+  subject of 100 letters and no spaces, stretched the page, and the click missed. This happens only when our own
+  message is also below the first screen. The test now leaves only its own message in the app's real answer, and
+  passes under the same conditions. The wide page is BUG-15.
+- The test for BUG-13 still passed when its mock was removed, because any failure counted as the expected one. It now
+  checks that the mock was used first. Without the mock, it fails.
+- After both repairs: 178 of 178 with `--workers=4 --repeat-each=3`, with no room reset during the run, and 60 of 60 in
+  a fresh copy. Lint and type-check pass.
+
+**Decided**
+
+- `test.fail` stands as late as possible in a test, so that only the known bug counts as the expected failure.
+- The test for BUG-01 still says it before it opens the page. Other tests open the same page and would turn red.
+
+**Not done yet**
+
+- For the author: undo each of the two repairs, watch what the test does, and put it back.
+
 ## 2026-12-24
 
 **Done**
@@ -26,8 +48,8 @@ One entry per working session, newest first.
   three times.
 - Part 3, continued: measured that the site ends all sessions about every 10 minutes. API calls now log in
   again on a 403. Checked by running with a dead token in the saved login.
-- Part 6: an empty room list, a failed booking and a real booking checked through its response. Each test was
-  shown to fail when its mock is removed or changed.
+- Part 6: an empty room list, a failed booking and a real booking checked through its response. The first two were
+  shown to fail when their mock is removed or changed. The test for BUG-13 was missed; see 25 December.
 - Part 7: CI with two shards and a merged report, and the README. The first CI run failed one test on Firefox
   only: the site answered in zstd, which `route.fetch()` cannot unpack. It never happened in the sandbox, because
   answers arrive there as gzip. Reproduced with a local server, then fixed by asking for gzip.

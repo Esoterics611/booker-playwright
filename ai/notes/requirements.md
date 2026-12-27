@@ -1,6 +1,6 @@
 # Requirements and evidence
 
-Checked on 24 December 2026, at the end of Part 8.
+Checked on 24 December 2026, at the end of Part 8, and again on 25 December after two repairs.
 
 ## Tasks
 
@@ -29,7 +29,7 @@ Checked on 24 December 2026, at the end of Part 8.
 
 | Requirement | Met | Evidence |
 |---|---|---|
-| Independent tests, `--workers=4 --repeat-each=3` | Yes, outside a site reset | 178 of 178 passed. A run through a room reset lost 2 |
+| Independent tests, `--workers=4 --repeat-each=3` | Yes, outside a site reset | 178 of 178 passed on both days. A run through a room reset lost 2. Another visitor's message broke the inbox test on the phone project, which is repaired |
 | Set up through the API, verify in the UI, and the reverse | Yes | No test uses the UI for its preconditions |
 | Role, label, text and test ID locators, none in test files | Yes | ESLint rejects raw locators in tests. One `div` in `ContactForm.ts` is narrowed by role and label |
 | No hard waits | Yes | No matches for `waitForTimeout` in `src` and `tests`. Lint fails on it |
@@ -44,5 +44,5 @@ Checked on 24 December 2026, at the end of Part 8.
 | Runs with the three commands and nothing else | Yes | Fresh clone with no browsers installed: 60 of 60 passed |
 | Green workflow run | Yes | See the badge in the README |
 | Incremental commits | Yes | `git log` |
-| List of bugs | Yes | 14 in `docs/BUGS.md` |
+| List of bugs | Yes | 15 in `docs/BUGS.md` |
 | Bonus tasks | No | Left out on purpose. Candidates are in `ideas.md` |
