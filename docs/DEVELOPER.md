@@ -157,6 +157,9 @@ The order of deleting is in `src/fixtures/cleanup.ts`: bookings, then the messag
 keeps the bookings of a deleted room (BUG-06), so the room goes last. A 404 is fine, because the site may have reset.
 Any other failure fails the test, so that leftovers do not go unnoticed.
 
+One thing the cleanup cannot know: every booking also puts a message in the admin inbox, and the cleanup finds that
+message through the booking. If a test deletes a booking itself, its message stays. Delete it in the test too.
+
 ### Login
 
 The `setup` project logs in once through the API and saves the session in `.auth/admin.json`. The API clients always use
@@ -337,14 +340,14 @@ Import `test` and `expect` from `src/fixtures/test`, not from Playwright. Ask fo
 new test. The cleanup is already taken care of:
 
 ```ts
-test('a cancelled booking frees its dates', { tag: ['@api', '@regression'] }, async ({ adminApi, room }) => {
-  const details = newBooking(room.roomid);
-  const { bookingid } = bodyOf(await adminApi.bookings.create(details));
+test('a stay can start on the day another one ends', { tag: ['@api', '@regression'] }, async ({ adminApi, room }) => {
+  const first = futureStay({ daysAhead: 30, nights: 2 });
+  const next = futureStay({ daysAhead: 32, nights: 2 });
+  bodyOf(await adminApi.bookings.create(newBooking(room.roomid, first)));
 
-  expect(await adminApi.bookings.delete(bookingid)).toEqual({ ok: true, status: 202, body: null });
+  const second = await adminApi.bookings.create(newBooking(room.roomid, next));
 
-  const again = await adminApi.bookings.create(newBooking(room.roomid, details.bookingdates));
-  expect(again.status, 'the same dates can be booked again').toBe(201);
+  expect(second.status, 'the second stay').toBe(201);
 });
 ```
 
