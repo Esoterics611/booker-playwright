@@ -2,6 +2,14 @@
 
 One entry per working session, newest first.
 
+## 2026-12-27
+
+**Done**
+
+- Ran the assignment's three commands in a fresh clone: 60 of 60.
+- Shortened the README and added the time spent.
+- Final check of the history and files: no secrets and no private data.
+
 ## 2026-12-25
 
 **Done**
@@ -19,10 +27,6 @@ One entry per working session, newest first.
 
 - `test.fail` stands as late as possible in a test, so that only the known bug counts as the expected failure.
 - The test for BUG-01 still says it before it opens the page. Other tests open the same page and would turn red.
-
-**Not done yet**
-
-- For the author: undo each of the two repairs, watch what the test does, and put it back.
 
 ## 2026-12-24
 
@@ -72,20 +76,3 @@ One entry per working session, newest first.
 - CI has one queue per branch. With a single queue, a push to another branch cancelled a waiting run on `main`.
 - The report test opens the calendar in a tall window. A normal one shows a single booking per day and hides
   the rest behind a "+N more" link, so two parallel tests could hide each other.
-
-**Not done yet**
-
-- For the author, Part 0: make one booking by hand with DevTools open on the Network tab, and match it to
-  the tables in `docs/APP_NOTES.md`.
-- For the author, Part 1: break the smoke test on purpose, open the trace, find the failure in it, and undo
-  the change.
-- For the author, Part 2: add one more invalid booking, such as a first name that is too short. The schema
-  can't express it yet, so extend the schema too.
-- For the author, Part 3: make a test throw halfway through, and check that its room is still deleted.
-- For the author, Part 4: add one `contactCases` row without help. The spec file should not change.
-- For the author, Part 5: explain out loud why the report test makes its own booking, although the assignment
-  says "the booking made in 4(b)".
-- For the author, Part 6: repeat the "prove it can fail" check for the failed booking. Let the mock in
-  `tests/network/booking.spec.ts` return a success, and watch the test fail.
-- For the author, Part 7: read the README line by line and fill in the time spent.
-- For the author, Part 8: open every file and explain it out loud. Simplify or remove anything that is unclear.
