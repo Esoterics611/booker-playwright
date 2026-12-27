@@ -85,6 +85,7 @@ tests/api/             @api
 tests/ui/guest/        @ui
 tests/ui/admin/        @ui
 tests/network/         @ui, page.route tests
+docs/DEVELOPER.md      developer documentation: fixtures, data-driven tests, how to extend the suite
 docs/APP_NOTES.md      how the live app really behaves, with evidence
 docs/BUGS.md           title, steps, expected, actual
 ai/prompts/            the prompt for each part, in order

@@ -7,7 +7,8 @@ Playwright and TypeScript tests for the website and REST API of
 
 By Ronnie Rendel.
 
-**[Latest test report](https://esoterics611.github.io/booker-playwright/)**, published by CI after every push to `main`.
+- **[Developer Documentation](docs/DEVELOPER.md)**: how the suite is built, why, and how to extend it
+- **[Latest test report](https://esoterics611.github.io/booker-playwright/)**: published by CI after every push to `main`
 
 ## Setup
 
@@ -53,6 +54,9 @@ flowchart LR
 - `src/pages/`: page objects, the only place with locators
 - `src/api/`: typed API clients
 - `db/data.yaml`: the invalid inputs, one row per test
+
+The fixtures, the data-driven tests and the other patterns are explained in the
+**[Developer Documentation](docs/DEVELOPER.md)**.
 
 ## Design decisions and trade-offs
 
