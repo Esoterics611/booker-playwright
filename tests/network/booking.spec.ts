@@ -35,14 +35,16 @@ test('a guest sees an error when the server breaks', { tag: ['@ui', '@regression
   reservationPage,
   room,
 }) => {
-  test.fail(true, 'BUG-13: the page crashes on the 500 that the app itself sends');
   // An empty list is what the live app answers when it fails. See item 20 in docs/APP_NOTES.md.
-  await failBookings(page, []);
+  const hits = await failBookings(page, []);
   const details = newBooking(room.roomid);
 
   await reservationPage.open(room.roomid, details.bookingdates);
   await reservationPage.reserve(details);
+  await expect.poll(hits, 'the mock answered the booking').toBe(1);
 
+  // Only what follows may fail. A missing mock would have failed above.
+  test.fail(true, 'BUG-13: the page crashes on the 500 that the app itself sends');
   await expect(reservationPage.errors, 'some explanation for the guest').not.toHaveCount(0);
 });
 
