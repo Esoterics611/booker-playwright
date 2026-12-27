@@ -105,7 +105,7 @@ Then I tested, reviewed and corrected it. The rules and prompts are in [CLAUDE.m
 - Read the requirements and explored the site: 1 hour
 - Planned the architecture and built the suite with AI: 2 hours
 
-**Saturday night, 3 hours, and Sunday, 8 hours**
+**Friday, 1 hour, Saturday night, 3 hours, and Sunday, 7 hours**
 
 - Testing, debugging, documentation, and sorting out conflicts in the requirements: 4 hours
 - Step-by-step code review: 5 hours
