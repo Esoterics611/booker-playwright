@@ -36,7 +36,7 @@ npm run typecheck
 - **Projects:** `api`, `chromium`, `firefox`, `mobile-chrome`
 - **Tags:** `@smoke`, `@regression`, `@api`, `@ui`
 
-Some tests show a ✘ and still count as passed. They cover known bugs in the app, so they are expected to fail.
+Some tests show a ✘ and still count as passed. They cover known bugs in the app and are marked as expected failures.
 
 ## Architecture
 
@@ -53,7 +53,7 @@ flowchart LR
 - `src/fixtures/`: gives each test a fresh room, and deletes it afterwards
 - `src/pages/`: page objects, the only place with locators
 - `src/api/`: typed API clients
-- `db/data.yaml`: the invalid inputs, one row per test
+- `db/data.yaml`: invalid inputs for the data-driven tests, one row per test
 
 The fixtures, the data-driven tests and the other patterns are explained in the
 **[Developer Documentation](docs/DEVELOPER.md)**.
@@ -62,9 +62,12 @@ The fixtures, the data-driven tests and the other patterns are explained in the
 
 - **Every test creates its own data and deletes it.** Tests can run alone, in any order and in parallel. The price
   is a few extra requests per test.
-- **Set up through the API, check in the browser, or the other way round.** This keeps the browser tests short.
-- **Log in once.** The site ends sessions after about 10 minutes, so a refused request logs in again.
-- **Known bugs stay visible.** A test that hits a bug is marked as expected to fail, with the bug number.
+- **Test data is created through the API, and the result is checked in the browser, or the other way round.** This keeps
+  the browser tests short.
+- **One login for all tests.** The site ends sessions after about 10 minutes. When a request is rejected with a 403, the
+  suite logs in again and repeats it.
+- **Known bugs stay visible.** A test that finds a bug is not skipped. It is marked as an expected failure, with the bug
+  number.
 - **Types are not checked against real answers.** They describe the answers seen while building the suite.
 
 ## Known flaky areas
