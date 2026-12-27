@@ -77,3 +77,24 @@ jobs:
           name: playwright-report
           path: playwright-report
           retention-days: 14
+      - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: playwright-report
+
+  # Puts the report on GitHub Pages, so it can be read without downloading anything.
+  publish:
+    needs: report
+    # The report of a failed run is published too. An old green one would mislead.
+    if: ${{ !cancelled() && needs.report.result == 'success' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy

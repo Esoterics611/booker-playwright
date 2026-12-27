@@ -7,6 +7,8 @@ Playwright and TypeScript tests for the website and REST API of
 
 By Ronnie Rendel.
 
+**[Latest test report](https://esoterics611.github.io/booker-playwright/)**, published by CI after every push to `main`.
+
 ## Setup
 
 You need Node 20.19 or newer.

@@ -8,6 +8,7 @@ One entry per working session, newest first.
 
 - Ran the assignment's three commands in a fresh clone: 60 of 60.
 - Shortened the README and added the time spent.
+- CI publishes the HTML report of `main` on GitHub Pages.
 - Final check of the history and files: no secrets and no private data.
 
 ## 2026-12-25

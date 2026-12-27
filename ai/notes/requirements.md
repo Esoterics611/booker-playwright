@@ -21,7 +21,7 @@ Checked on 24 December 2026, at the end of Part 8, and again on 25 December afte
 | 6a. Empty room list | Yes | `tests/network/home.spec.ts` |
 | 6b. A 500 on booking shows an error | Partly, app bug | Errors are shown for a proper error list. The 500 that the app itself sends crashes the page, BUG-13 |
 | 6c. `waitForResponse` with a payload check | Yes | `tests/network/booking.spec.ts` |
-| 7. CI with 2 shards and the HTML report | Yes | `.github/workflows/e2e.yml`, green without retries |
+| 7. CI with 2 shards and the HTML report | Yes | `.github/workflows/e2e.yml`, green without retries. The report is also [online](https://esoterics611.github.io/booker-playwright/) |
 | 7. README | Yes | `README.md` |
 | Tags for `--grep` | Yes | `@smoke`, `@api`, `@ui`, `@regression` |
 
