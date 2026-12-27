@@ -107,5 +107,5 @@ Then I tested, reviewed and corrected it. The rules and prompts are in [CLAUDE.m
 - Step-by-step code review: 5 hours
 - Final review and README: 2 hours
 
-A working version was ready after 3 hours. I spent the rest on reviewing the AI's code critically and making sure I
-understand it.
+A working version was ready after 3 hours. I spent the rest on reviewing the AI's code critically and preparing to
+defend the code in an interview.
